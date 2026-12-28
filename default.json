@@ -1,9 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Global Renovate preset for lioramilbaum repositories: group all dependency updates into a single PR.",
+  "description": "Global Renovate preset for lioramilbaum repositories: group all dependency updates into a single PR, and refresh lock files in a separate one.",
   "extends": [
     "config:recommended",
     "group:all"
   ],
-  "schedule": ["before 9am on Sunday"]
+  "schedule": ["before 9am on Sunday"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 9am on Sunday"]
+  }
 }
